@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillTracker</title>
+<style>
+/* Global Styles */
+body, html{
+  margin:0;
+  padding:0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x:hidden;
+  background: linear-gradient(120deg,#ff9a9e,#fad0c4,#a1c4fd,#c2e9fb);
+  animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG{
+  0%{background: linear-gradient(120deg,#ff9a9e,#fad0c4,#a1c4fd,#c2e9fb);}
+  50%{background: linear-gradient(120deg,#a1c4fd,#c2e9fb,#ff9a9e,#fad0c4);}
+  100%{background: linear-gradient(120deg,#ff9a9e,#fad0c4,#a1c4fd,#c2e9fb);}
+}
+
+/* Navigation */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 50px;
+  background: rgba(0,0,0,0.6);
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+}
+nav .logo{
+  color:#fff;
+  font-size:1.8em;
+  font-weight:bold;
+  text-shadow:0 0 10px #fff;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  gap:25px;
+}
+nav ul li a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:bold;
+  position:relative;
+}
+nav ul li a::after{
+  content:'';
+  position:absolute;
+  width:0%;
+  height:2px;
+  background:#fff;
+  bottom:-5px;
+  left:0;
+  transition:0.3s;
+}
+nav ul li a:hover::after{
+  width:100%;
+}
+
+/* Sections */
+section{
+  padding:120px 50px 50px 50px;
+}
+h1,h2,h3{
+  color:#fff;
+  text-align:center;
+  text-shadow:0 0 15px rgba(255,255,255,0.5);
+}
+
+/* Buttons */
+button{
+  padding:10px 20px;
+  border:none;
+  border-radius:5px;
+  background:#ff7e5f;
+  color:#fff;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 10px #fff;
+}
+button:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px #fffc00;
+}
+
+/* Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+}
+.card{
+  background: rgba(255,255,255,0.1);
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 0 15px rgba(0,0,0,0.3);
+  text-align:center;
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.card:hover{
+  transform: translateY(-10px) rotateY(10deg);
+  box-shadow:0 0 25px rgba(255,255,255,0.6);
+}
+
+/* Login Section */
+.login-section{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:100px 50px;
+  position:relative;
+  min-height:80vh;
+  overflow:hidden;
+}
+.login-box{
+  background: rgba(255,255,255,0.1);
+  padding:40px;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,255,255,0.5);
+  border:4px solid;
+  border-image-slice:1;
+  border-width:4px;
+  border-image-source: linear-gradient(45deg,#ff6ec4,#7873f5,#00ffcc,#ffcc00,#ff6ec4);
+  animation: borderMove 5s linear infinite;
+  position:relative;
+}
+@keyframes borderMove{
+  0%{border-image-source: linear-gradient(45deg,#ff6ec4,#7873f5,#00ffcc,#ffcc00,#ff6ec4);}
+  50%{border-image-source: linear-gradient(45deg,#00ffcc,#ffcc00,#ff6ec4,#ff6ec4,#7873f5);}
+  100%{border-image-source: linear-gradient(45deg,#ff6ec4,#7873f5,#00ffcc,#ffcc00,#ff6ec4);}
+}
+.login-box input{
+  display:block;
+  width:300px;
+  margin:15px 0;
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  background: rgba(255,255,255,0.2);
+  color:#fff;
+  font-size:1em;
+  outline:none;
+  transition:0.3s;
+}
+.login-box input::placeholder{color:#fff;}
+.login-box input:focus{
+  box-shadow:0 0 20px #ff6ec4,0 0 40px #00ffcc;
+  background: rgba(255,255,255,0.3);
+}
+.login-box button{
+  margin-top:15px;
+  padding:12px 25px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:1em;
+  color:#fff;
+  background: linear-gradient(90deg,#ff6ec4,#00ffcc,#ffcc00,#7873f5);
+  background-size:400% 400%;
+  animation: buttonGradient 4s ease infinite;
+  box-shadow:0 0 20px rgba(255,255,255,0.5);
+  transition:0.3s;
+}
+@keyframes buttonGradient{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* Support */
+.support a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  margin:5px 0;
+  text-shadow:0 0 5px #fff;
+}
+
+/* Footer */
+footer{
+  padding:20px;
+  text-align:center;
+  background: rgba(0,0,0,0.6);
+  color:#fff;
+  text-shadow:0 0 5px #fff;
+}
+
+/* Particles */
+.particle, .firework-particle, .star-particle{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+  z-index:500;
+}
+.star-particle{
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow: 0 0 6px #fff;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-20px);}
+  100%{transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">SkillTracker</div>
+  <ul>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#tests">Tests</a></li>
+    <li><a href="#placement">Placement</a></li>
+    <li><a href="#mock">Mock Interviews</a></li>
+    <li><a href="#login">Login</a></li>
+    <li><a href="#support">Support</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Welcome to SkillTracker</h1>
+  <p>Learn, Certify & Get Placed with 1000+ Company Tie-ups!</p>
+  <button>Get Started</button>
+</section>
+
+<!-- Courses -->
+<section class="courses" id="courses">
+  <h2>Our Courses</h2>
+  <div class="grid">
+    <div class="card"><h3>Python Programming</h3><p>Learn Python from basics to advanced projects.</p></div>
+    <div class="card"><h3>Data Science</h3><p>Analyze data, build models, and visualize insights.</p></div>
+    <div class="card"><h3>AI & ML</h3><p>Master AI & ML techniques with practical projects.</p></div>
+    <div class="card"><h3>Web Development</h3><p>Frontend & Backend full-stack development.</p></div>
+    <div class="card"><h3>Cloud Computing</h3><p>Learn AWS, Azure, DevOps fundamentals.</p></div>
+  </div>
+</section>
+
+<!-- Offers -->
+<section class="offers" id="offers">
+  <h2>Special Offers</h2>
+  <div class="grid">
+    <div class="card"><h3>50% Off First Course</h3></div>
+    <div class="card"><h3>Bundle Discount</h3></div>
+    <div class="card"><h3>Refer & Earn</h3></div>
+  </div>
+</section>
+
+<!-- Certificates -->
+<section class="certificates" id="certificates">
+  <h2>Certification</h2>
+  <p>Get verified certificates upon course completion.</p>
+</section>
+
+<!-- Tests -->
+<section class="tests" id="tests">
+  <h2>Monthly NQT Tests</h2>
+  <p>Prepare & Evaluate Yourself for Placements.</p>
+</section>
+
+<!-- Placement -->
+<section class="placement" id="placement">
+  <h2>Placement Provided</h2>
+  <p>Tie-ups with 1000+ companies for job placements.</p>
+</section>
+
+<!-- Mock Interviews -->
+<section class="mock" id="mock">
+  <h2>Mock Interviews</h2>
+  <p>Practice & prepare for real interviews with our experts.</p>
+</section>
+
+<!-- Login -->
+<section class="login-section" id="login">
+  <h2>Login</h2>
+  <div class="login-box">
+    <input type="text" placeholder="Username">
+    <input type="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+  </div>
+</section>
+
+<!-- Support -->
+<section class="support" id="support">
+  <h2>Contact Support</h2>
+  <a href="tel:7787786666">Mobile: 7787786666</a>
+  <a href="mailto:skilltracker@gmail.com">Email: skilltracker@gmail.com</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 SkillTracker. All Rights Reserved.
+</footer>
+
+<script>
+// Floating star particles
+function createStar(){
+  const star = document.createElement('div');
+  star.classList.add('star-particle');
+  star.style.left = Math.random()*window.innerWidth+'px';
+  star.style.top = Math.random()*window.innerHeight+'px';
+  star.style.width = star.style.height = Math.random()*3+1+'px';
+  document.body.appendChild(star);
+  star.animate([{opacity:0},{opacity:1},{opacity:0}],{duration:3000+Math.random()*3000,iterations:1});
+  setTimeout(()=>star.remove(),6000);
+}
+setInterval(createStar,150);
+
+// Login floating particles
+function createLoginParticle(){
+  const p = document.createElement('div');
+  p.style.width = p.style.height = Math.random()*6+4+'px';
+  p.style.background = `hsl(${Math.random()*360},100%,70%)`;
+  p.style.position = 'absolute';
+  p.style.borderRadius = '50%';
+  p.style.left = Math.random()*window.innerWidth+'px';
+  p.style.top = Math.random()*window.innerHeight+'px';
+  p.style.opacity = Math.random();
+  document.body.appendChild(p);
+  p.animate([{transform:'translateY(0)',opacity:1},{transform:`translateY(-${50+Math.random()*50}px)`,opacity:0}],{duration:3000+Math.random()*2000,iterations:1,easing:'ease-out'});
+  setTimeout(()=>p.remove(),4000);
+}
+setInterval(createLoginParticle,200);
+
+// Button click explosion
+document.getElementById('loginBtn').addEventListener('click',()=>{
+  for(let i=0;i<35;i++){
+    const spark = document.createElement('div');
+    spark.style.width = spark.style.height = Math.random()*8+4+'px';
+    spark.style.background = `hsl(${Math.random()*360},100%,70%)`;
+    spark.style.position='absolute';
+    spark.style.borderRadius='50%';
+    spark.style.left = (window.innerWidth/2 + Math.random()*100-50)+'px';
+    spark.style.top = (window.innerHeight/2 + Math.random()*50-25)+'px';
+    document.body.appendChild(spark);
+    let x = Math.random()*150-75;
+    let y = Math.random()*150-75;
+    spark.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${x}px,${y}px)`,opacity:0}],{duration:1200+Math.random()*500,easing:'ease-out'});
+    setTimeout(()=>spark.remove(),1500);
+  }
+});
+
+// Card fireworks
+document.querySelectorAll('.card').forEach(card=>{
+  card.addEventListener('click',()=>{
+    for(let i=0;i<20;i++){
+      const f = document.createElement('div');
+      f.style.width = f.style.height = Math.random()*6+2+'px';
+      f.style.background = `hsl(${Math.random()*360},100%,70%)`;
+      f.style.position='absolute';
+      f.style.borderRadius='50%';
+      f.style.left = card.getBoundingClientRect().left + card.offsetWidth/2 + Math.random()*50-25+'px';
+      f.style.top = card.getBoundingClientRect().top + card.offsetHeight/2 + Math.random()*50-25+'px';
+      document.body.appendChild(f);
+      let x = Math.random()*100-50;
+      let y = Math.random()*100-50;
+      f.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${x}px,${y}px)`,opacity:0}],{duration:1000+Math.random()*500,easing:'ease-out'});
+      setTimeout(()=>f.remove(),1200);
+    }
+  });
+});
+</script>
+
+</body>
+</html>
